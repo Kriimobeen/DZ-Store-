@@ -13,6 +13,38 @@ body{
  padding-bottom:90px
 }
 header{
+ 
+.checkout{
+ display:none;position:fixed;inset:0;z-index:30;
+ background:#020817;overflow-y:auto;padding:20px;
+}
+.checkout-box{
+ max-width:450px;margin:20px auto;
+ background:#092044;border:1px solid #078cff;
+ border-radius:20px;padding:18px;
+}
+.checkout h2{text-align:center;color:#00e5ff}
+.pay-option{
+ padding:15px;margin:10px 0;border:1px solid #078cff;
+ border-radius:13px;background:#06152e;
+ display:block;cursor:pointer;
+}
+.pay-option input{margin-left:8px}
+.pay-info{
+ background:#031126;padding:13px;border-radius:12px;
+ margin:15px 0;line-height:2;
+}
+.checkout input[type=file]{
+ width:100%;margin:15px 0;color:white;
+}
+.checkout button{
+ width:100%;padding:13px;margin-top:10px;
+ border:1px solid #00cfff;border-radius:25px;
+ background:#064b80;color:white;font-weight:bold;
+ font-size:15px;
+}
+.close-checkout{background:#333!important}
+
  display:flex;align-items:center;justify-content:space-between;
  padding:14px 17px;background:#030b1b;
  position:sticky;top:0;z-index:5;
