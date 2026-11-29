@@ -234,23 +234,26 @@ function searchProducts(){
 }
 function showCart(el){
  setActive(el);
- if(!cart.length){showToast("السلة فارغة حالياً");return}
+
+ if(!cart.length){
+  showToast("السلة فارغة حالياً");
+  return;
+ }
+
  let total=cart.reduce((sum,p)=>sum+p.price,0);
- alert("محتويات السلة:\n"+cart.map(p=>p.name+" - "+p.price+" دج").join("\n")+"\n\nالإجمالي: "+total+" دج");
+
+ let message="السلام عليكم DZ STORE 👋\n";
+ message+="أريد تأكيد طلبي:\n\n";
+
+ cart.forEach((p,i)=>{
+  message+=(i+1)+". "+p.name+" - "+p.price+" دج\n";
+ });
+
+ message+="\nالإجمالي: "+total+" دج";
+ message+="\n\nأرجو تأكيد طلبي، شكراً لكم.";
+
+ let url="https://wa.me/213796976291?text="
+          +encodeURIComponent(message);
+
+ window.location.href=url;
 }
-function setActive(el){
- document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("active"));
- el.classList.add("active");
-}
-function goHome(el){
- setActive(el);
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function goProducts(el){
- setActive(el);
- document.getElementById("products").scrollIntoView({behavior:"smooth"});
-}
-render(products);
-</script>
-</body>
-</html>
