@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020817">
+<title>DZ STORE | عالمك الرقمي</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#020817;color:white;
+ font-family:Arial,Tahoma,sans-serif;
+ padding-bottom:90px
+}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:14px 17px;background:#030b1b;
+ position:sticky;top:0;z-index:5;
+ border-bottom:1px solid #123c65
+}
+.logo{font-size:27px;font-weight:900;font-style:italic;
+ color:#00d9ff;text-shadow:0 0 15px #00aaff}
+.logo span{color:white;font-size:14px;display:block;text-align:center}
+.header-icon{font-size:25px;cursor:pointer}
+.hero{
+ margin:13px;border:1px solid #008dff;border-radius:22px;
+ padding:25px 17px;text-align:center;
+ background:radial-gradient(ellipse at center,#073d78,#03152e 60%,#020817);
+ box-shadow:0 0 18px #007bff66;
+}
+.hero h1{font-size:27px;margin:8px 0;color:white}
+.hero h1 span{color:#00e5ff}
+.hero p{color:#d4eaff;line-height:1.8;font-size:14px}
+.hero-art{font-size:65px;margin:12px}
+.glow{
+ border:1px solid #00cfff;color:white;
+ background:#06264a;border-radius:30px;
+ padding:12px 25px;font-size:15px;font-weight:bold;
+ box-shadow:0 0 13px #008cff;cursor:pointer
+}
+.categories{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:9px;padding:5px 12px 18px
+}
+.cat{
+ background:linear-gradient(145deg,#092c53,#030d21);
+ border:1px solid #008dff;border-radius:15px;
+ padding:12px 3px;text-align:center;
+ box-shadow:0 0 9px #007bff55;cursor:pointer
+}
+.cat .emoji{font-size:27px;display:block;margin-bottom:7px}
+.cat small{font-size:11px;font-weight:bold}
+.section{padding:8px 14px}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:12px 0 17px
+}
+.section-title h2{font-size:20px;margin:0}
+.section-title span{color:#00dfff}
+.products{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px
+}
+.product{
+ border:1px solid #087bd5;border-radius:17px;
+ overflow:hidden;background:linear-gradient(160deg,#0a2450,#030b1c);
+ box-shadow:0 0 9px #006cff44;
+}
+.product-art{
+ height:135px;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ font-size:48px;position:relative;
+ background:radial-gradient(circle,#164f99,#071a3c 70%);
+}
+.product-art small{font-size:14px;font-weight:900;margin-top:5px}
+.product-info{padding:10px}
+.product-info h3{font-size:14px;margin:0 0 10px}
+.price{color:#00e5ff;font-size:18px;font-weight:900;margin:8px 0}
+.add{
+ width:100%;padding:10px 4px;border-radius:25px;
+ background:#042b51;border:1px solid #00bfff;
+ color:white;font-weight:bold;font-size:12px;
+ cursor:pointer
+}
+.add:active,.glow:active{transform:scale(.97)}
+.offer{
+ margin:22px 13px;padding:22px 10px;
+ text-align:center;border:1px solid #008cff;
+ border-radius:18px;
+ background:linear-gradient(120deg,#071c4c,#0757a0,#06152f);
+}
+.offer h2{font-size:25px;color:#ffe600}
+.offer p{font-size:15px}
+.search{padding:0 14px 12px}
+.search input{
+ width:100%;padding:13px;border-radius:25px;
+ background:#071a33;color:white;border:1px solid #078cff;
+ font-size:15px;outline:none
+}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;
+ display:flex;justify-content:space-around;
+ background:#031126;border-top:1px solid #087bce;
+ padding:10px 2px 8px;z-index:10;
+ box-shadow:0 -5px 20px #007bff33
+}
+.nav-item{text-align:center;color:#a9c7e6;font-size:11px;cursor:pointer}
+.nav-item b{display:block;font-size:23px;margin-bottom:4px}
+.nav-item.active{color:#00e5ff;text-shadow:0 0 12px #00cfff}
+.cart-count{
+ background:red;color:white;border-radius:50%;
+ padding:2px 6px;font-size:10px;vertical-align:top
+}
+.toast{
+ position:fixed;bottom:85px;left:50%;transform:translateX(-50%);
+ background:#07518b;padding:12px 20px;border-radius:25px;
+ display:none;z-index:20;white-space:nowrap
+}
+footer{text-align:center;color:#7895b6;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="header-icon" onclick="showToast('سلة المشتريات')">🛒<span class="cart-count" id="count">0</span></div>
+ <div class="logo">DZ STORE<span>عالمك الرقمي</span></div>
+ <div class="header-icon" onclick="document.getElementById('search').focus()">🔍</div>
+</header>
+
+<section class="hero">
+ <div class="hero-art">🌐 🎮 💳</div>
+ <h1>عالمك الرقمي<br><span>في مكان واحد!</span></h1>
+ <p>بطاقات • شحن • اشتراكات • ألعاب</p>
+ <button class="glow" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تصفح المنتجات ❯</button>
+</section>
+
+<div class="categories">
+ <div class="cat" onclick="filterProducts('ألعاب')"><span class="emoji">🎮</span><small>ألعاب</small></div>
+ <div class="cat" onclick="filterProducts('بطاقات')"><span class="emoji">💳</span><small>بطاقات رقمية</small></div>
+ <div class="cat" onclick="filterProducts('اشتراكات')"><span class="emoji">📺</span><small>اشتراكات</small></div>
+ <div class="cat" onclick="filterProducts('الكل')"><span class="emoji">▦</span><small>المزيد</small></div>
+</div>
+
+<div class="search">
+ <input id="search" placeholder="🔍 ابحث عن منتج..." oninput="searchProducts()">
+</div>
+
+<section class="section" id="products">
+ <div class="section-title">
+  <h2>🔥 الأكثر مبيعاً</h2>
+  <span onclick="filterProducts('الكل')">عرض الكل ←</span>
+ </div>
+ <div class="products" id="productList"></div>
+</section>
+
+<div class="offer">
+ <h2>🎁 عروض حصرية</h2>
+ <p>اكتشف منتجاتنا واستفد من أفضل العروض!</p>
+ <button class="glow" onclick="showToast('تابع عروضنا المميزة!')">اكتشف العروض</button>
+</div>
+
+<footer>DZ STORE © 2026<br>جميع الحقوق محفوظة</footer>
+
+<nav class="bottom">
+ <div class="nav-item active" onclick="goHome(this)"><b>⌂</b>الرئيسية</div>
+ <div class="nav-item" onclick="goProducts(this)"><b>▦</b>التصنيفات</div>
+ <div class="nav-item" onclick="showCart(this)"><b>🛒</b>السلة</div>
+ <div class="nav-item" onclick="showToast('قريباً: الدعم الفني')"><b>🎧</b>الدعم</div>
+ <div class="nav-item" onclick="showToast('قريباً: حساب الزبون')"><b>👤</b>حسابي</div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const products=[
+ {name:"اشتراك IPTV",price:1500,icon:"📺",category:"اشتراكات",color:"#5110b5"},
+ {name:"بطاقة Google Play",price:1700,icon:"▶️",category:"بطاقات",color:"#123d74"},
+ {name:"اشتراك PS Plus",price:2500,icon:"🎮",category:"اشتراكات",color:"#0756b5"},
+ {name:"Xbox Game Pass",price:2500,icon:"🟢",category:"اشتراكات",color:"#075d28"},
+ {name:"بطاقة رقمية",price:1000,icon:"💳",category:"بطاقات",color:"#164879"},
+ {name:"شحن الألعاب",price:1500,icon:"🕹️",category:"ألعاب",color:"#432078"}
+];
+let cart=[];
+let currentFilter="الكل";
+
+function render(list){
+ const box=document.getElementById("productList");
+ box.innerHTML="";
+ list.forEach((p)=>{
+  const card=document.createElement("div");
+  card.className="product";
+  const art=document.createElement("div");
+  art.className="product-art";
+  art.style.background="radial-gradient(circle,"+p.color+",#07152e 75%)";
+  art.innerHTML="<span>"+p.icon+"</span><small>"+p.name+"</small>";
+  const info=document.createElement("div");
+  info.className="product-info";
+  const title=document.createElement("h3");
+  title.textContent=p.name;
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent=p.price.toLocaleString("en-US")+" دج";
+  const btn=document.createElement("button");
+  btn.className="add";
+  btn.textContent="🛒 أضف إلى السلة";
+  btn.onclick=()=>addCart(p);
+  info.append(title,price,btn);
+  card.append(art,info);
+  box.appendChild(card);
+ });
+}
+function addCart(p){
+ cart.push(p);
+ document.getElementById("count").textContent=cart.length;
+ showToast("تمت إضافة "+p.name+" إلى السلة ✓");
+}
+function showToast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;
+ t.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display="none",2200);
+}
+function filterProducts(cat){
+ currentFilter=cat;
+ let list=products;
+ if(cat!=="الكل")list=products.filter(p=>p.category===cat);
+ render(list);
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+function searchProducts(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ render(products.filter(p=>(p.name+" "+p.category).toLowerCase().includes(q)));
+}
+function showCart(el){
+ setActive(el);
+ if(!cart.length){showToast("السلة فارغة حالياً");return}
+ let total=cart.reduce((sum,p)=>sum+p.price,0);
+ alert("محتويات السلة:\n"+cart.map(p=>p.name+" - "+p.price+" دج").join("\n")+"\n\nالإجمالي: "+total+" دج");
+}
+function setActive(el){
+ document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+}
+function goHome(el){
+ setActive(el);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function goProducts(el){
+ setActive(el);
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+render(products);
+</script>
+</body>
+</html>
