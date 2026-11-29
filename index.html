@@ -160,6 +160,46 @@ footer{text-align:center;color:#7895b6;font-size:12px;padding:25px}
 </header>
 
 <section class="hero">
+ 
+<div class="checkout" id="checkout">
+ <div class="checkout-box">
+  <h2>💳 إتمام الطلب</h2>
+
+  <p id="checkoutTotal" style="text-align:center"></p>
+
+  <h3>اختر طريقة الدفع:</h3>
+
+  <label class="pay-option">
+   <input type="radio" name="payment" value="BaridiMob" checked>
+   🟢 الدفع عبر BaridiMob
+  </label>
+
+  <label class="pay-option">
+   <input type="radio" name="payment" value="CCP">
+   🏦 الدفع عبر CCP
+  </label>
+
+  <div class="pay-info">
+   <b>معلومات الدفع:</b><br>
+   اسم صاحب الحساب: لم يحدد بعد<br>
+   رقم الحساب: لم يحدد بعد<br>
+   <small>سنضيف معلومات حسابك الصحيحة هنا.</small>
+  </div>
+
+  <h3>📸 صورة وصل الدفع</h3>
+  <input type="file" id="receipt" accept="image/*">
+
+  <button onclick="confirmOrder()">
+   تأكيد الطلب عبر واتساب
+  </button>
+
+  <button class="close-checkout"
+   onclick="document.getElementById('checkout').style.display='none'">
+   رجوع للمتجر
+  </button>
+ </div>
+</div>
+
  <div class="hero-art">🌐 🎮 💳</div>
  <h1>عالمك الرقمي<br><span>في مكان واحد!</span></h1>
  <p>بطاقات • شحن • اشتراكات • ألعاب</p>
@@ -274,6 +314,28 @@ function showCart(el){
 
  let total=cart.reduce((sum,p)=>sum+p.price,0);
 
+ document.getElementById("checkoutTotal").textContent=
+ "المبلغ الإجمالي: "+total.toLocaleString("en-US")+" دج";
+
+ document.getElementById("checkout").style.display="block";
+}
+
+function confirmOrder(){
+ if(!cart.length)return;
+
+ const receipt=document.getElementById("receipt");
+
+ if(!receipt.files.length){
+  alert("يرجى اختيار صورة وصل الدفع أولاً");
+  return;
+ }
+
+ const payment=document.querySelector(
+ 'input[name="payment"]:checked'
+ ).value;
+
+ const total=cart.reduce((sum,p)=>sum+p.price,0);
+
  let message="السلام عليكم DZ STORE 👋\n";
  message+="أريد تأكيد طلبي:\n\n";
 
@@ -282,10 +344,11 @@ function showCart(el){
  });
 
  message+="\nالإجمالي: "+total+" دج";
- message+="\n\nأرجو تأكيد طلبي، شكراً لكم.";
+ message+="\nطريقة الدفع: "+payment;
+ message+="\nسأرسل صورة وصل الدفع في المحادثة.";
 
- let url="https://wa.me/213796976291?text="
-          +encodeURIComponent(message);
+ const url="https://wa.me/213796976291?text="
+ +encodeURIComponent(message);
 
- window.location.href=url;
+ window.open(url,"_blank");
 }
